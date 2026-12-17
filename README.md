@@ -35,6 +35,9 @@ flowchart TB
 | `ADR-0003` | [Sub-1GB VPS Memory Budgeting & Process Isolation](./docs/adr/0003-sub-1gb-vps-memory-budgeting.md) | Infrastructure & FinOps | `Accepted` | 2026-12-16 |
 | `ADR-0004` | [Local-First Rust WebAssembly Privacy Boundary](./docs/adr/0004-local-first-rust-wasm-privacy-boundary.md) | Security & Client-Side Architecture | `Accepted` | 2026-12-16 |
 | `ADR-0005` | [Hybrid RAG Streaming & Explicit AI Consent Governance](./docs/adr/0005-hybrid-rag-and-ai-consent-governance.md) | AI Engineering & Data Governance | `Accepted` | 2026-12-17 |
+| `ADR-0006` | [Idempotent Event-Driven OpenAPI & Transactional Outbox](./docs/adr/0006-idempotent-event-driven-apis-with-outbox.md) | Event-Driven Architecture & Distributed Reliability | `Accepted` | 2026-12-17 |
+| `ADR-0007` | [Dual-Path Streaming & Low-Latency Online ML Serving](./docs/adr/0007-dual-path-streaming-and-low-latency-ml-serving.md) | Data Engineering & Real-Time ML Systems | `Accepted` | 2026-12-17 |
+| `ADR-0008` | [Enterprise Hybrid RAG with Scalar ACLs & Reranking](./docs/adr/0008-enterprise-hybrid-rag-with-acl-and-reranking.md) | Enterprise GenAI & Information Security | `Accepted` | 2026-12-17 |
 <!-- ADR_INDEX:END -->
 
 ---
