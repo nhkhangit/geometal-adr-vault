@@ -34,7 +34,15 @@ flowchart TB
 | `ADR-0002` | [Unified Cookie/JWT SSO Across Five Subdomains](./docs/adr/0002-unified-jwt-sso-across-subdomains.md) | Identity & Security | `Accepted` | 2026-12-16 |
 | `ADR-0003` | [Sub-1GB VPS Memory Budgeting & Process Isolation](./docs/adr/0003-sub-1gb-vps-memory-budgeting.md) | Infrastructure & FinOps | `Accepted` | 2026-12-16 |
 | `ADR-0004` | [Local-First Rust WebAssembly Privacy Boundary](./docs/adr/0004-local-first-rust-wasm-privacy-boundary.md) | Security & Client-Side Architecture | `Accepted` | 2026-12-16 |
+| `ADR-0005` | [Hybrid RAG Streaming & Explicit AI Consent Governance](./docs/adr/0005-hybrid-rag-and-ai-consent-governance.md) | AI Engineering & Data Governance | `Accepted` | 2026-12-17 |
 <!-- ADR_INDEX:END -->
+
+---
+
+## Production Evidence (Benchmarks & Post-Mortems)
+
+- **Live Latency & Binary Footprint Benchmark (2026-12):** [`2026-12-production-latency-and-binary-footprint.md`](./docs/benchmarks/2026-12-production-latency-and-binary-footprint.md) — `p50` `35–65 ms` across 5 live subdomains, `13.20 MB` static `musl` Rust binary, `461.7 KB` 14-tool WASM bundle.
+- **Post-Mortem #001:** [`0001-consolidating-multi-app-sprawl-under-1gb-ram.md`](./docs/postmortems/0001-consolidating-multi-app-sprawl-under-1gb-ram.md) — Consolidating scattered prototypes onto a 957 MB RAM VPS via Modular DDD and client-side WASM offload.
 
 ---
 
