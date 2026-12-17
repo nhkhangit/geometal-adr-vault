@@ -1,0 +1,45 @@
+# Geometal Architecture Decision Records (ADR Vault)
+
+[![ADR Validation CI](https://github.com/nhkhangit/geometal-adr-vault/actions/workflows/adr-ci.yml/badge.svg)](https://github.com/nhkhangit/geometal-adr-vault/actions/workflows/adr-ci.yml)
+[![Live Portal](https://img.shields.io/badge/Live%20Gallery-arch.geometal.store-d97706?style=flat-square)](https://arch.geometal.store)
+
+Public **Architecture Decision Records (ADRs)**, trade-off analyses, and system topology blueprints for the **Geometal** engineering ecosystem — curated by **Khang Nguyen** (*Solution Architect*).
+
+---
+
+## Ecosystem High-Level Topology
+
+```mermaid
+flowchart TB
+    Users["Engineers & Community"] --> Nginx["Nginx TLS + Subdomain Router"]
+    Nginx --> Portal["geometal.store\n3D Topology & Unified SSO"]
+    Nginx --> Docs["docs.geometal.store\nPatterns & AI Tutor"]
+    Nginx --> Arch["arch.geometal.store\nVisual ADRs & Blueprints"]
+    Nginx --> Tools["tools.geometal.store\n14 Local-First Rust WASM Apps"]
+    Nginx --> Insight["insight.geometal.store\nEnterprise Ops + 28 MCP Tools"]
+
+    Portal & Docs & Arch --> RustCore["Rust Axum Core (:8890)"]
+    Docs & Arch & Insight --> PyAI["Python FastAPI AI & MCP (:8888)"]
+    RustCore & PyAI --> PG[("PostgreSQL (Additive Contracts)")]
+```
+
+---
+
+## Architecture Decision Records
+
+<!-- ADR_INDEX:START -->
+| ID | Title | Domain | Status | Date |
+| :--- | :--- | :--- | :---: | :---: |
+| `ADR-0001` | [Polyglot Modular DDD with Rust Axum & Python FastAPI](./docs/adr/0001-polyglot-modular-ddd-rust-python.md) | Core System Architecture | `Accepted` | 2026-12-16 |
+| `ADR-0002` | [Unified Cookie/JWT SSO Across Five Subdomains](./docs/adr/0002-unified-jwt-sso-across-subdomains.md) | Identity & Security | `Accepted` | 2026-12-16 |
+| `ADR-0003` | [Sub-1GB VPS Memory Budgeting & Process Isolation](./docs/adr/0003-sub-1gb-vps-memory-budgeting.md) | Infrastructure & FinOps | `Accepted` | 2026-12-16 |
+| `ADR-0004` | [Local-First Rust WebAssembly Privacy Boundary](./docs/adr/0004-local-first-rust-wasm-privacy-boundary.md) | Security & Client-Side Architecture | `Accepted` | 2026-12-16 |
+<!-- ADR_INDEX:END -->
+
+---
+
+## Authoring Workflow
+
+1. Copy [`0000-template.md`](./docs/adr/0000-template.md) to `docs/adr/NNNN-short-kebab-title.md`.
+2. Include `Context`, `Decision`, `Consequences`, and a Mermaid diagram when illustrating topology or data flow.
+3. Run `python scripts/validate_and_index.py` to update the index table, then open a Pull Request for automated CI verification.
