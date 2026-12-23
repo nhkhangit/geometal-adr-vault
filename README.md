@@ -49,6 +49,10 @@ flowchart TB
 
 ---
 
+## Practice writing a decision
+
+[Take the flash sale interview in Vietnamese](https://geometal.store/system-design/flash-sale), then write a short ADR using the template below. Specify which operation owns the last unit of stock, how a retry finds the existing reservation, and what happens when payment and expiry race.
+
 ## Authoring Workflow
 
 1. Copy [`0000-template.md`](./docs/adr/0000-template.md) to `docs/adr/NNNN-short-kebab-title.md`.
